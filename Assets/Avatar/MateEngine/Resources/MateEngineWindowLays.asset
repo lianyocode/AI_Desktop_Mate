@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9942dcd02324379802263686e49cd1f, type: 3}
+  m_Name: MateEngineWindowLays
+  m_EditorClassIdentifier: 
+  baseClip: {fileID: 7400000, guid: 7ae503438cf5a7242aafd3d3447580a1, type: 2}
+  clips:
+  - {fileID: 7400000, guid: 7ae503438cf5a7242aafd3d3447580a1, type: 2}
+  - {fileID: 7400000, guid: 4268cd92390c3034493a3981f7d4443a, type: 2}
+  - {fileID: 7400000, guid: 00a14f6a6d2a50d42860b28ab4070ffe, type: 2}
+  - {fileID: 7400000, guid: cc388d66b578b9a42a7a128e968718e1, type: 2}
+  - {fileID: 7400000, guid: c219b6a54ca1daf408945c064d575647, type: 2}
+  - {fileID: 7400000, guid: 5b86cf52af7759a49b3f22c3ca31f97d, type: 2}
+  - {fileID: 7400000, guid: d87888a62e877584487876cbcde603da, type: 2}
+  - {fileID: 7400000, guid: 332551e67ef7ac14ca41a521d00cc2eb, type: 2}
+  - {fileID: 7400000, guid: 855bff168352ae043a12ecdab1a15711, type: 2}
+  - {fileID: 7400000, guid: 6275761e941ff8841b0dd425fd3e90db, type: 2}
+  taskbarSitBase: {fileID: 7400000, guid: efbf41a9092f2cf44ae731c91dd29b97, type: 2}
+  taskbarSitClips:
+  - {fileID: 7400000, guid: efbf41a9092f2cf44ae731c91dd29b97, type: 2}
+  - {fileID: 7400000, guid: 46f18f68a0d6d78448ae1017565e00cf, type: 2}
+  - {fileID: 7400000, guid: 331623b81ac402d4da463e43b3a9cd52, type: 2}
+  - {fileID: 7400000, guid: 92ad409b310379340a5cff57cf05a99c, type: 2}
+  - {fileID: 7400000, guid: 5275556c99aaa4d4c9d2c4925895042f, type: 2}
+  - {fileID: 7400000, guid: 0016ed586cdc89248997e7e53978b9da, type: 2}
