@@ -1,47 +1,55 @@
-# AvatarOverlay
+# AI Desktop Mate
 
-The avatar from WindowsDesktopScene on its own, as a transparent overlay on your real Windows desktop:
-no 3D desktop, no room. She stands on your taskbar and can land on top of your app windows; clicks pass
-through to the desktop everywhere except on her and her menus.
+AI Desktop Mate is a Windows companion built with Unity. Drag a VRM character onto your taskbar or the top of an open window. Your companion moves with the window, and clicks on empty space pass through to the desktop.
 
-## First open
+![AI Desktop Mate standing on the Windows taskbar beside the “Talk to me!” chat box](docs/mate.png)
 
-1. Open this folder in Unity Hub with the same Unity version as WindowsDesktopScene (6000.6.11f1).
-2. Wait for the first import (the Mate Engine animations are ~800 MB, so this takes a while).
-3. When the scripts have compiled, the project sets itself up and builds `Assets/Avatar/AvatarOverlay.unity`
-   (Console: "[Avatar Overlay] Built ..."). It also sets the player options the overlay needs:
-   Direct3D 11 only, flip-model swap chain off, run in background, a non-resizable window, no splash screen.
-   If the scene didn't appear, use **Tools > Avatar Overlay > Rebuild Scene**.
+## Build and run
 
-## Seeing the overlay
+You’ll need Windows, Unity **6000.6.11f1** with Windows build support, and a **.vrm** character file. The repository doesn’t include a character model. Ollama is optional and only needed for chat.
 
-The transparent, click-through window only works in a **build**: File > Build Profiles > Windows > Build.
-In the editor's Play mode you see her over the camera's background instead.
+1. Open the repository root in Unity Hub. Let Unity finish importing the animations and compiling the scripts.
+2. Open [AvatarOverlay.unity](Assets/Avatar/AvatarOverlay.unity). If the scene is missing, choose **Tools → Avatar Overlay → Rebuild Scene**.
+3. Go to **File → Build Profiles**, select **Windows**, and choose **Build**. Use a separate output folder.
+4. Create an `avatars` folder beside the built `.exe`. Put your `.vrm` file directly inside it. The app skips subfolders.
+5. Run the executable. On first launch, the app picks an available avatar. If it finds none, it opens **Settings → Avatar**.
 
-## Using it
+Unity Play mode shows the camera background. Run the Windows build to test transparency and click-through.
 
-- **Right-click her** for the menu: Dance, Chibi, Chat, Walk, and **Settings** (choose your .vrm avatar,
-  frame rate, gamma, sounds, chat thinking, and **Exit**). Esc opens Settings too while the overlay has focus.
-- **Drag** her anywhere; drop her on the taskbar or on top of a window. On a window she sits or lies down,
-  rides along when you move it, and falls off when it's closed, minimised or covered.
-- **Head pats** (rub her head) and her voices work as in the desktop scene.
-- **Chat** needs Ollama running, as before.
+## Controls
 
-## Settings on the camera (TransparentOverlay)
+| Action | How |
+| --- | --- |
+| Move your companion | Drag the character and release on the taskbar or a window’s top edge. |
+| Open the menu | Right-click the character to choose **Dance**, **Chibi**, **Chat**, **Walk**, or **Settings**. |
+| Give a head pat | Rub the pointer over the character’s head. |
+| Switch characters | Open **Settings → Avatar** and select a thumbnail. After adding files, reopen the tab to refresh it. |
+| Adjust frame rate, gamma, or sound | Open **Settings** from the menu or press **Esc** while the overlay has focus. |
+| Quit | Choose **Settings → Exit**. |
 
-- **Screen Height Units**: her size. The screen is this many world units tall and she is about 4, so bigger = smaller.
-- **Transparency**: if a build shows a **black background** instead of your desktop, switch from
-  PerPixelAlpha to **ColorKey** (one colour made invisible; harder edges).
-- **Always On Top**, **Click Through**, **Hide From Taskbar** (then quit from Settings > Exit).
+On a window ledge, your companion can sit or lie down. If you minimize, close, or cover the window, the character falls back to the taskbar.
 
-## What's in here
+## Chat with a local model
 
-- `Assets/Avatar/Scripts`: copies of WindowsDesktopScene's scripts (the avatar, her menu, chat, settings
-  menu and their helpers; the desktop-only ones are unused). Changes from the originals: the settings menu
-  hides desktop-only options in the overlay and opens from her menu; her menu has a Settings icon; the
-  pointer position can come from Windows; her screen limits can be set; outside windows can be added for
-  her to land on; bloom is off (it would hide the see-through background).
-- `Assets/Avatar/Overlay`: `TransparentOverlay` (the window, camera and click-through) and `WindowLedges`
-  (your app windows' top edges).
-- `Assets/Avatar/Editor`: `OverlaySceneBuilder` (scene and player settings), `ProjectBootstrap`, shader stripping.
-- `Assets/Avatar/MateEngine`: the animations, voices, sounds and particles.
+Install and start [Ollama](https://ollama.com/). If you don’t have a model yet, open PowerShell and run this command.
+
+```powershell
+ollama pull llama3.2
+```
+
+Right-click your companion, select **Chat**, and type a message. The app connects to `http://127.0.0.1:11434` by default. If chat can’t find a model, run `ollama list` to check which models are installed.
+
+## Troubleshooting
+
+- **No character appears.** In **Settings → Avatar**, click **Open avatars folder** to check the exact directory. In the Unity editor, the default location is `avatars` in the project root.
+- **The background is black in the Windows build.** Select the scene camera and change **TransparentOverlay → Transparency** from **PerPixelAlpha** to **ColorKey**, then rebuild. ColorKey can produce sharper edges.
+- **The character is too large.** Increase **Screen Height Units** on the camera’s **TransparentOverlay** component. Decrease it to make the character larger.
+
+## Project layout
+
+| Folder | Contents |
+| --- | --- |
+| [Overlay](Assets/Avatar/Overlay) | Windows transparency, click-through behavior, and window ledges |
+| [Scripts](Assets/Avatar/Scripts) | VRM loading, character interactions, menus, and chat |
+| [Editor](Assets/Avatar/Editor) | Scene generation, player settings, and shader stripping |
+| [MateEngine](Assets/Avatar/MateEngine) | Animations, voices, sounds, and particle effects |
