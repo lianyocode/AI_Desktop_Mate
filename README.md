@@ -26,6 +26,8 @@ ollama pull qwen3.5:4b
 Qwen 3.5 4B is recommended because it's a small model that supports text, vision and reasoning.
 Right-click your companion, select **Chat**, and type a message. The app connects to `http://127.0.0.1:11434` by default. If chat can’t find a model, run `ollama list` to check which models are installed.
 
+Check the box beside the Screen icon to send a screenshot of your desktop along with your text message.
+
 ## Controls
 
 | Action | How |
