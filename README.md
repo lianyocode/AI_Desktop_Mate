@@ -16,6 +16,16 @@ You’ll need Windows, Unity **6000.6.11f1** with Windows build support, and a *
 
 Unity Play mode shows the camera background. Run the Windows build to test transparency and click-through.
 
+## Chat with a local model
+
+Install and start [Ollama](https://ollama.com/). If you don’t have a model yet, open PowerShell and run this command.
+
+```powershell
+ollama pull llama3.2
+```
+
+Right-click your companion, select **Chat**, and type a message. The app connects to `http://127.0.0.1:11434` by default. If chat can’t find a model, run `ollama list` to check which models are installed.
+
 ## Controls
 
 | Action | How |
@@ -28,16 +38,6 @@ Unity Play mode shows the camera background. Run the Windows build to test trans
 | Quit | Choose **Settings → Exit**. |
 
 On a window ledge, your companion can sit or lie down. If you minimize, close, or cover the window, the character falls back to the taskbar.
-
-## Chat with a local model
-
-Install and start [Ollama](https://ollama.com/). If you don’t have a model yet, open PowerShell and run this command.
-
-```powershell
-ollama pull llama3.2
-```
-
-Right-click your companion, select **Chat**, and type a message. The app connects to `http://127.0.0.1:11434` by default. If chat can’t find a model, run `ollama list` to check which models are installed.
 
 ## Troubleshooting
 
