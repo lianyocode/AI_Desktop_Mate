@@ -4,6 +4,19 @@ AI Desktop Mate is a Windows companion built with Unity. Drag a VRM character on
 
 ![AI Desktop Mate standing on the Windows taskbar beside the “Talk to me!” chat box](docs/mate.png)
 
+## Chat with a local model
+
+Install and start [Ollama](https://ollama.com/). If you don’t have a model yet, open PowerShell and run this command.
+
+```powershell
+ollama pull qwen3.5:4b
+```
+Qwen 3.5 4B is recommended because it's a small model that supports text, vision and reasoning.
+Right-click your companion, select **Chat**, and type a message. The app connects to `http://127.0.0.1:11434` by default. If chat can’t find a model, run `ollama list` to check which models are installed.
+
+Check the box beside the Screen icon to send a screenshot of your desktop along with your text message.
+
+
 ## Build and run
 
 You’ll need Windows, Unity **6000.6.11f1** with Windows build support, and a **.vrm** character file. The repository doesn’t include a character model. Ollama is optional and only needed for chat.
@@ -16,17 +29,6 @@ You’ll need Windows, Unity **6000.6.11f1** with Windows build support, and a *
 
 Unity Play mode shows the camera background. Run the Windows build to test transparency and click-through.
 
-## Chat with a local model
-
-Install and start [Ollama](https://ollama.com/). If you don’t have a model yet, open PowerShell and run this command.
-
-```powershell
-ollama pull qwen3.5:4b
-```
-Qwen 3.5 4B is recommended because it's a small model that supports text, vision and reasoning.
-Right-click your companion, select **Chat**, and type a message. The app connects to `http://127.0.0.1:11434` by default. If chat can’t find a model, run `ollama list` to check which models are installed.
-
-Check the box beside the Screen icon to send a screenshot of your desktop along with your text message.
 
 ## Controls
 
