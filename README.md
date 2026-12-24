@@ -1,6 +1,7 @@
 # AI Desktop Mate
 
 AI Desktop Mate is a Windows companion built with Unity. Drag a VRM character onto your taskbar or the top of an open window. Your companion moves with the window, and clicks on empty space pass through to the desktop.
+[![Download](https://img.shields.io/badge/Download-Windows%20v1.0-blue?style=for-the-badge&logo=windows)](https://github.com/lianyocode/AI_Desktop_Mate/releases/tag/v1.0)
 
 ![AI Desktop Mate standing on the Windows taskbar beside the “Talk to me!” chat box](docs/mate.png)
 
